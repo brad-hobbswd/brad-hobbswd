@@ -1,251 +1,140 @@
 <!doctype html>
 <html lang="en">
 <head>
-
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="/brad-hobbswd/style.css">
-
-<title>Payment Confirmation | Brad Hobbs Web Design</title>
+<title>Confirm Your Payment | Brad Hobbs Web Design</title>
+<meta name="robots" content="noindex, follow">
 
 <style>
-
-/* ===== FORM CARD (RESTORED DESIGN) ===== */
-.formCard{
-  max-width:700px;
-  margin:50px auto;
-  padding:32px;
-
-  border-radius:22px;
-
-  backdrop-filter:blur(14px);
-  background:rgba(255,255,255,.04);
-
-  border:1px solid rgba(255,255,255,.12);
-
-  box-shadow:
-    0 25px 60px rgba(0,0,0,.5),
-    0 0 25px rgba(47,179,255,.12);
+body[data-page="payment-confirmation"] .wrap{max-width:1180px}
+.confirmationMain{padding:10px 0 30px}
+.confirmationHero{
+  position:relative;overflow:hidden;text-align:center;
+  padding:clamp(34px,6vw,64px) 24px;
+  margin:18px auto 28px;
+  border:1px solid rgba(47,179,255,.22);border-radius:26px;
+  background:radial-gradient(650px 260px at 50% 0%,rgba(47,179,255,.22),transparent 72%),radial-gradient(400px 250px at 90% 100%,rgba(125,211,255,.08),transparent 70%),linear-gradient(135deg,#061329 0%,#071d3b 55%,#041022 100%);
+  box-shadow:0 22px 55px rgba(0,0,0,.38);
 }
-
-/* OPTIONAL HOVER */
-.formCard:hover{
-  box-shadow:
-    0 30px 70px rgba(0,0,0,.6),
-    0 0 30px rgba(47,179,255,.18);
+.confirmationHero:before{content:"";position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,rgba(125,211,255,.8),transparent)}
+.confirmationEyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid rgba(125,211,255,.25);border-radius:999px;background:rgba(47,179,255,.08);color:var(--accent2);text-transform:uppercase;letter-spacing:1.7px;font-size:11px;font-weight:800}
+.confirmationHero h1{margin:18px 0 12px;font-size:clamp(30px,4.4vw,46px);line-height:1.12;font-weight:900;letter-spacing:-.6px}
+.confirmationHero h1 span{color:var(--accent2);text-shadow:0 0 24px rgba(47,179,255,.2)}
+.confirmationHero p{max-width:690px;margin:0 auto;color:var(--muted);font-size:clamp(15px,1.5vw,17px);line-height:1.8}
+.confirmationTrust{display:flex;justify-content:center;flex-wrap:wrap;gap:9px 20px;margin:20px auto 0;color:#dce8f6;font-size:13px}
+.confirmationTrust span{display:inline-flex;align-items:center;gap:7px}
+.confirmationTrust b{color:var(--accent2)}
+.confirmationFormCard{
+  max-width:850px;margin:0 auto 34px;padding:clamp(22px,4vw,36px);
+  border:1px solid rgba(255,255,255,.11);border-radius:24px;
+  background:radial-gradient(500px 180px at 50% 0%,rgba(47,179,255,.10),transparent 75%),linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025)),#07152a;
+  box-shadow:0 18px 42px rgba(0,0,0,.3);
 }
-
-/* ===== FORM STRUCTURE ===== */
-.customForm{
-  display:flex;
-  flex-direction:column;
-  gap:20px;
+.formHeading{text-align:center;margin:0 0 26px}
+.formHeading h2{font-size:clamp(22px,3vw,29px);font-weight:900;margin:0 0 8px}
+.formHeading p{max-width:600px;margin:0 auto;color:var(--muted);font-size:14px;line-height:1.7}
+.customForm{display:flex;flex-direction:column;gap:20px}
+.formGroup{display:flex;flex-direction:column;gap:8px}
+.formGroup>label{font-weight:750;font-size:14px;color:#e8f3ff}
+.formGroup input[type="text"],.formGroup input[type="email"]{
+  width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);
+  background:rgba(1,10,24,.55);color:var(--text);font:inherit;outline:none;transition:border-color .2s,box-shadow .2s;
 }
-
-.formGroup{
-  display:flex;
-  flex-direction:column;
-  gap:8px;
+.formGroup input:focus{border-color:rgba(125,211,255,.65);box-shadow:0 0 0 3px rgba(47,179,255,.12)}
+.formGroup input::placeholder{color:rgba(184,199,230,.55)}
+.radioGroup{display:grid;gap:10px;margin-top:3px}
+.radioGroup label{display:flex;align-items:center;gap:11px;padding:12px 14px;border:1px solid rgba(255,255,255,.10);border-radius:12px;background:rgba(255,255,255,.025);color:#dce8f6;font-size:14px;cursor:pointer;transition:border-color .2s,background .2s}
+.radioGroup label:hover{border-color:rgba(47,179,255,.3);background:rgba(47,179,255,.05)}
+.radioGroup input{accent-color:#2fb3ff;flex:0 0 auto}
+.formNote{padding:14px 16px;border:1px solid rgba(47,179,255,.16);border-radius:13px;background:rgba(47,179,255,.05);color:var(--muted);font-size:13px;line-height:1.65;text-align:center}
+.submitBtn{width:100%;min-height:50px;margin-top:4px;border-radius:13px;font-size:14px;font-weight:900}
+.confirmationBottom{text-align:center;margin:0 auto;max-width:800px;color:var(--muted);font-size:13px;line-height:1.7}
+.confirmationBottom a{font-weight:800}
+@media(max-width:600px){
+ body[data-page="payment-confirmation"] .wrap{padding:12px}
+ .confirmationHero{border-radius:20px;margin:8px auto 22px;padding:34px 18px}
+ .confirmationFormCard{padding:21px 17px;border-radius:20px}
+ .radioGroup label{padding:11px 12px}
+ .confirmationTrust{gap:8px 13px}
 }
-
-.formGroup > label{
-  font-weight:600;
-  font-size:14px;
-  opacity:.85;
-}
-
-/* INPUTS */
-.formGroup input[type="text"],
-.formGroup input[type="email"]{
-  padding:12px;
-  border-radius:10px;
-}
-
-/* RADIO */
-.radioGroup{
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-  margin-top:5px;
-}
-
-.radioGroup label{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  cursor:pointer;
-}
-
-.submitBtn{
-  margin-top:10px;
-}
-
-/* ===== ALIGN INTRO WITH FORM ===== */
-.packagesIntro{
-  max-width:700px;
-  margin:50px auto 20px auto;
-  text-align:center;
-}
-
-.packagesTitle{
-  text-align:center;
-}
-
-.packagesSubtitle{
-  text-align:center;
-  margin-top:10px;
-  max-width:600px;
-  margin-left:auto;
-  margin-right:auto;
-}
-
 </style>
-
-<meta name="robots" content="noindex, follow">
 </head>
-
 <body data-page="payment-confirmation">
-
 <div class="wrap">
-
 <header id="siteHeader"></header>
-
-<main>
-
-<!-- INTRO -->
-<section class="packagesIntro">
-
-  <h2 class="packagesTitle">Confirm Your Payment</h2>
-
-  <p class="packagesSubtitle">
-    This step ensures your payment is matched correctly and your project can begin without delay.
-  </p>
-
-</section>
-
-<div class="sectionDivider"></div>
-
-<!-- FORM -->
-<section class="formSection">
-
-  <div class="formCard">
-
-    <form 
-      action="https://docs.google.com/forms/d/e/1FAIpQLSduzEGfRBkUNuZ7QcHD8YQniOLgzBi7KdH1PL-drRS2DvpL6g/formResponse"
-      method="POST"
-      target="hidden_iframe"
-      class="customForm">
-
-      <!-- NAME -->
-      <div class="formGroup">
-        <label>Full Name *</label>
-        <input type="text" name="entry.1547660884" required>
-      </div>
-
-      <!-- EMAIL -->
-      <div class="formGroup">
-        <label>Email Address *</label>
-        <input type="email" name="entry.1180773792" required>
-      </div>
-
-      <!-- PACKAGE -->
-      <div class="formGroup">
-        <label>Package Selected *</label>
-
-        <div class="radioGroup">
-          <label>
-            <input type="radio" name="entry.50606836" value="Starter Website Package" required>
-            Starter Website Package
-          </label>
-
-          <label>
-            <input type="radio" name="entry.50606836" value="Business Website Package">
-            Business Website Package
-          </label>
-
-          <label>
-            <input type="radio" name="entry.50606836" value="Premium Website Package">
-            Premium Website Package
-          </label>
-        </div>
-      </div>
-
-      <!-- PAYMENT TYPE -->
-      <div class="formGroup">
-        <label>Payment Type *</label>
-
-        <div class="radioGroup">
-          <label>
-            <input type="radio" name="entry.177527919" value="Deposit" required>
-            Deposit Only (Admin Fee)
-          </label>
-
-          <label>
-            <input type="radio" name="entry.177527919" value="Full Payment (One Time and Admin Fee)">
-            Full Payment (One Time and Admin Fee)
-          </label>
-        </div>
-      </div>
-
-      <!-- AMOUNT -->
-      <div class="formGroup">
-        <label>Amount Sent *</label>
-        <input type="text" name="entry.698385734" placeholder="$51, $52, $53, $400, $700, $1250" required>
-      </div>
-
-      <!-- CASH APP -->
-      <div class="formGroup">
-        <label>Cash App Name *</label>
-        <input type="text" name="entry.1513308410" placeholder="$cash.appName" required>
-      </div>
-
-      <!-- NOTE -->
-      <p style="font-size:13px; opacity:.75; text-align:center;">
-        Include your name and selected package in your Cash App payment note.<br>*Required*
-      </p>
-
-      <button class="btn btnPrimary submitBtn">Submit Confirmation</button>
-
-    </form>
-
-    <iframe name="hidden_iframe" style="display:none;"></iframe>
-
+<main class="confirmationMain">
+<section class="confirmationHero">
+  <div class="confirmationEyebrow">Brad Hobbs Web Design · Final Payment Step</div>
+  <h1>Confirm Your <span>Payment.</span></h1>
+  <p>Submit the details below so your payment can be matched with your application, recorded accurately, and your website project can move forward.</p>
+  <div class="confirmationTrust">
+    <span><b>✓</b> Payment tracking</span>
+    <span><b>✓</b> Project scheduling</span>
+    <span><b>✓</b> Clear next steps</span>
   </div>
-
 </section>
-
+<div class="sectionDivider"></div>
+<section class="confirmationFormCard" aria-labelledby="formTitle">
+  <div class="formHeading">
+    <h2 id="formTitle">Payment Confirmation Details</h2>
+    <p>Complete every required field using the information connected to your Cash App payment.</p>
+  </div>
+  <form action="https://docs.google.com/forms/d/e/1FAIpQLSduzEGfRBkUNuZ7QcHD8YQniOLgzBi7KdH1PL-drRS2DvpL6g/formResponse" method="POST" target="hidden_iframe" class="customForm">
+    <div class="formGroup">
+      <label for="fullName">Full Name *</label>
+      <input id="fullName" type="text" name="entry.1547660884" autocomplete="name" required>
+    </div>
+    <div class="formGroup">
+      <label for="emailAddress">Email Address *</label>
+      <input id="emailAddress" type="email" name="entry.1180773792" autocomplete="email" required>
+    </div>
+    <div class="formGroup">
+      <label>Package Selected *</label>
+      <div class="radioGroup">
+        <label><input type="radio" name="entry.50606836" value="Starter Website Package" required> Starter Website Package</label>
+        <label><input type="radio" name="entry.50606836" value="Business Website Package"> Business Website Package</label>
+        <label><input type="radio" name="entry.50606836" value="Premium Website Package"> Premium Website Package</label>
+      </div>
+    </div>
+    <div class="formGroup">
+      <label>Payment Type *</label>
+      <div class="radioGroup">
+        <label><input type="radio" name="entry.177527919" value="Deposit" required> Deposit Only</label>
+        <label><input type="radio" name="entry.177527919" value="Full Payment (One Time and Admin Fee)"> Full Payment</label>
+      </div>
+    </div>
+    <div class="formGroup">
+      <label for="amountSent">Amount Sent *</label>
+      <input id="amountSent" type="text" name="entry.698385734" placeholder="$51, $52, $53, $400, $700, or $1,250" required>
+    </div>
+    <div class="formGroup">
+      <label for="cashAppName">Cash App Name *</label>
+      <input id="cashAppName" type="text" name="entry.1513308410" placeholder="$CashAppName" required>
+    </div>
+    <div class="formNote">Please include your name, email address, and selected package in your Cash App payment note. All fields marked with an asterisk are required.</div>
+    <button class="btn btnPrimary submitBtn" type="submit">Submit Payment Confirmation</button>
+  </form>
+  <iframe name="hidden_iframe" style="display:none"></iframe>
+</section>
+<p class="confirmationBottom">Need to return to the payment options? <a href="/brad-hobbswd/payment.html">View website packages and payment options</a>.</p>
 </main>
-
 <div class="sectionDivider footerDivider"></div>
 <div id="siteFooter"></div>
-
 </div>
-
 <script src="/brad-hobbswd/layout.js"></script>
-
 <script>
-document.addEventListener("DOMContentLoaded", function(){
-
-  const form = document.querySelector(".customForm");
-  const iframe = document.querySelector('iframe[name="hidden_iframe"]');
-
-  if(!form || !iframe) return;
-
-  let submitted = false;
-
-  form.addEventListener("submit", function(){
-    submitted = true;
+document.addEventListener("DOMContentLoaded",function(){
+  const form=document.querySelector(".customForm");
+  const iframe=document.querySelector('iframe[name="hidden_iframe"]');
+  if(!form||!iframe)return;
+  let submitted=false;
+  form.addEventListener("submit",function(){submitted=true;});
+  iframe.addEventListener("load",function(){
+    if(submitted){window.location.href="/brad-hobbswd/thanks.html";}
   });
-
-  iframe.addEventListener("load", function(){
-    if(submitted){
-      window.location.href = "/brad-hobbswd/thanks.html";
-    }
-  });
-
 });
 </script>
-
 </body>
 </html>
