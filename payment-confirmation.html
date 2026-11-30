@@ -8,64 +8,100 @@
 <meta name="robots" content="noindex, follow">
 
 <style>
-body[data-page="payment-confirmation"] .wrap{max-width:1180px}
-.confirmationMain{padding:10px 0 30px}
-.confirmationHero{
-  position:relative;overflow:hidden;text-align:center;
-  padding:clamp(34px,6vw,64px) 24px;
-  margin:18px auto 28px;
-  border:1px solid rgba(47,179,255,.22);border-radius:26px;
-  background:radial-gradient(650px 260px at 50% 0%,rgba(47,179,255,.22),transparent 72%),radial-gradient(400px 250px at 90% 100%,rgba(125,211,255,.08),transparent 70%),linear-gradient(135deg,#061329 0%,#071d3b 55%,#041022 100%);
-  box-shadow:0 22px 55px rgba(0,0,0,.38);
-}
-.confirmationHero:before{content:"";position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,rgba(125,211,255,.8),transparent)}
-.confirmationEyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid rgba(125,211,255,.25);border-radius:999px;background:rgba(47,179,255,.08);color:var(--accent2);text-transform:uppercase;letter-spacing:1.7px;font-size:11px;font-weight:800}
-.confirmationHero h1{margin:18px 0 12px;font-size:clamp(30px,4.4vw,46px);line-height:1.12;font-weight:900;letter-spacing:-.6px}
-.confirmationHero h1 span{color:var(--accent2);text-shadow:0 0 24px rgba(47,179,255,.2)}
-.confirmationHero p{max-width:690px;margin:0 auto;color:var(--muted);font-size:clamp(15px,1.5vw,17px);line-height:1.8}
-.confirmationTrust{display:flex;justify-content:center;flex-wrap:wrap;gap:9px 20px;margin:20px auto 0;color:#dce8f6;font-size:13px}
-.confirmationTrust span{display:inline-flex;align-items:center;gap:7px}
-.confirmationTrust b{color:var(--accent2)}
-.confirmationFormCard{
-  max-width:850px;margin:0 auto 34px;padding:clamp(22px,4vw,36px);
-  border:1px solid rgba(255,255,255,.11);border-radius:24px;
-  background:radial-gradient(500px 180px at 50% 0%,rgba(47,179,255,.10),transparent 75%),linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025)),#07152a;
-  box-shadow:0 18px 42px rgba(0,0,0,.3);
-}
+body[data-page="payment"],body[data-page="payment-confirmation"],body[data-page="thanks"]{background:#eef3f8;color:#12233f}
+body[data-page="payment"] .wrap,body[data-page="payment-confirmation"] .wrap,body[data-page="thanks"] .wrap{max-width:1180px}
+.paymentMain,.confirmationMain,.thanksMain{padding:0 0 28px}
+.paymentHero,.confirmationHero,.thanksHero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(circle at 82% 24%,rgba(47,179,255,.20),transparent 28%),radial-gradient(circle at 15% 75%,rgba(255,211,78,.09),transparent 25%),linear-gradient(135deg,#061326 0%,#0a1d35 58%,#0c2949 100%);border-radius:18px;box-shadow:0 10px 28px rgba(18,42,72,.08);margin:28px auto 0}
+.paymentHero:after,.confirmationHero:after,.thanksHero:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:54px;background:#eef3f8;clip-path:polygon(0 100%,100% 0,100% 100%)}
+.paymentHeroInner,.confirmationHeroInner,.thanksHeroInner{position:relative;z-index:1;width:min(1080px,92%);margin:auto;padding:clamp(48px,6vw,76px) 0 clamp(62px,7vw,92px)}
+.paymentEyebrow,.confirmationEyebrow,.thanksEyebrow{display:flex;align-items:center;gap:10px;color:#ffd45f;font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.paymentEyebrow:before,.confirmationEyebrow:before,.thanksEyebrow:before{content:"";width:34px;height:2px;background:#1689e8}
+.paymentHero h1,.confirmationHero h1,.thanksHero h1{max-width:900px;margin:18px 0 20px;color:#fff;font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,6vw,66px);line-height:1.02;letter-spacing:-.025em}
+.paymentHero h1 span,.confirmationHero h1 span,.thanksHero h1 span{color:#ffd45f}
+.paymentHero p,.confirmationHero p,.thanksHero p{max-width:760px;margin:0;color:#dceafa;font-size:17px;line-height:1.75}
+.paymentIntroNote,.confirmationTrust,.thanksSteps{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:28px;color:#dce8f6;font-size:12px;font-weight:700}
+.paymentIntroNote span,.confirmationTrust span,.thanksSteps span{display:inline-flex;align-items:center;gap:7px}
+.paymentIntroNote b,.confirmationTrust b,.thanksSteps b{color:#ffd45f}
+.paymentSectionHeading{text-align:center;margin:54px 0 12px}
+.paymentSectionHeading h2,.formHeading h2{margin:0 0 10px;color:#15345d;font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,4vw,44px);line-height:1.08}
+.paymentSectionHeading p,.formHeading p{max-width:680px;margin:0 auto;color:#596a82;font-size:15px;line-height:1.7}
+.paymentGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:30px auto 48px;align-items:stretch}
+.paymentCard{position:relative;display:flex;flex-direction:column;overflow:hidden;padding:25px 22px;border:1px solid #dce5ef;border-radius:18px;background:#fff;box-shadow:0 12px 32px rgba(18,42,72,.08);transition:.22s ease;min-height:390px}
+.paymentCard:before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:linear-gradient(90deg,#1689e8,#ffd45f)}
+.paymentCard:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(18,42,72,.13);border-color:#b8d4eb}
+.paymentCard.featured{border-color:#b8d4eb;box-shadow:0 14px 34px rgba(18,42,72,.12)}
+.packageTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.packageLabel{color:#0b63b6;font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.packageBadge{padding:5px 9px;border-radius:999px;background:#fff3cf;color:#8a5a00;font-size:10px;font-weight:900;text-transform:uppercase}
+.paymentCard h3{margin:14px 0 8px;color:#15345d;font-family:Georgia,"Times New Roman",serif;font-size:23px;line-height:1.2}
+.packageDescription{margin:0 0 18px;color:#617189;font-size:13px;line-height:1.6;min-height:42px}
+.priceBlock{padding:15px;border:1px solid #dce5ef;border-radius:13px;background:#f5f8fc}
+.totalPrice{color:#12233f;font-size:34px;line-height:1.1;font-weight:900}
+.totalPrice small{display:block;margin-top:5px;color:#617189;font-size:11px;font-weight:600}
+.priceBreakdown{display:flex;justify-content:space-between;gap:10px;margin-top:11px;color:#617189;font-size:12px}
+.priceBreakdown strong{color:#15345d}
+.paymentDivider{height:1px;background:#dce5ef;margin:18px 0}
+.paymentActions{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.paymentActions a,.confirmBtn,.servicesButton{display:flex;align-items:center;justify-content:center;text-align:center;min-height:47px;padding:12px 15px;border-radius:8px;font-size:13px;font-weight:900;text-decoration:none!important;transition:.2s ease}
+.paymentDeposit,.confirmBtn{background:#e9a817;color:#111d31!important;box-shadow:0 7px 18px rgba(20,40,70,.12)}
+.paymentFull{background:#fff;color:#114a86!important;border:1px solid #2d72bb}
+.paymentActions a:hover,.confirmBtn:hover{transform:translateY(-2px)}
+.paymentButtonHint{text-align:center;color:#617189;font-size:11px;margin-top:3px}
+.paymentNext{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 auto 32px}
+.paymentInfoCard,.confirmationFormCard,.thanksCard{background:#fff;border:1px solid #dce5ef;border-radius:18px;box-shadow:0 12px 32px rgba(18,42,72,.08)}
+.paymentInfoCard{padding:24px}
+.paymentInfoCard h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:#15345d;font-family:Georgia,"Times New Roman",serif;font-size:21px}
+.paymentInfoIcon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#edf7ff;color:#1689e8;font-size:18px}
+.paymentInfoCard p{margin:0;color:#617189;font-size:14px;line-height:1.75}
+.paymentSteps{display:grid;gap:10px;margin-top:16px}
+.paymentStep{display:flex;gap:11px;align-items:flex-start;color:#43546d;font-size:13px;line-height:1.55}
+.stepNumber{flex:0 0 25px;width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#0b63b6;color:#fff;font-size:11px;font-weight:900}
+.paymentTrust{display:flex;flex-wrap:wrap;gap:8px 15px;margin-top:17px;color:#43546d;font-size:12px}
+.paymentTrust b{color:#b27600}
+.paymentConfirm{margin:12px auto 32px;padding:32px;text-align:center;border-radius:18px;background:linear-gradient(135deg,#061326,#0a1d35 58%,#0c2949);color:#fff}
+.paymentConfirm h2{margin:0 0 10px;color:#fff;font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,4vw,42px)}
+.paymentConfirm p{max-width:650px;margin:0 auto;color:#dceafa;font-size:14px;line-height:1.7}
+.paymentConfirm .confirmBtn{display:inline-flex;margin:20px auto 0}
+.paymentFinePrint{margin:14px auto 0!important;color:#b8cbe0!important;font-size:12px!important}
+.confirmationFormCard{max-width:850px;margin:28px auto;padding:clamp(22px,4vw,36px)}
 .formHeading{text-align:center;margin:0 0 26px}
-.formHeading h2{font-size:clamp(22px,3vw,29px);font-weight:900;margin:0 0 8px}
-.formHeading p{max-width:600px;margin:0 auto;color:var(--muted);font-size:14px;line-height:1.7}
-.customForm{display:flex;flex-direction:column;gap:20px}
+.customForm{display:flex;flex-direction:column;gap:18px}
 .formGroup{display:flex;flex-direction:column;gap:8px}
-.formGroup>label{font-weight:750;font-size:14px;color:#e8f3ff}
-.formGroup input[type="text"],.formGroup input[type="email"]{
-  width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);
-  background:rgba(1,10,24,.55);color:var(--text);font:inherit;outline:none;transition:border-color .2s,box-shadow .2s;
-}
-.formGroup input:focus{border-color:rgba(125,211,255,.65);box-shadow:0 0 0 3px rgba(47,179,255,.12)}
-.formGroup input::placeholder{color:rgba(184,199,230,.55)}
-.radioGroup{display:grid;gap:10px;margin-top:3px}
-.radioGroup label{display:flex;align-items:center;gap:11px;padding:12px 14px;border:1px solid rgba(255,255,255,.10);border-radius:12px;background:rgba(255,255,255,.025);color:#dce8f6;font-size:14px;cursor:pointer;transition:border-color .2s,background .2s}
-.radioGroup label:hover{border-color:rgba(47,179,255,.3);background:rgba(47,179,255,.05)}
-.radioGroup input{accent-color:#2fb3ff;flex:0 0 auto}
-.formNote{padding:14px 16px;border:1px solid rgba(47,179,255,.16);border-radius:13px;background:rgba(47,179,255,.05);color:var(--muted);font-size:13px;line-height:1.65;text-align:center}
-.submitBtn{width:100%;min-height:50px;margin-top:4px;border-radius:13px;font-size:14px;font-weight:900}
-.confirmationBottom{text-align:center;margin:0 auto;max-width:800px;color:var(--muted);font-size:13px;line-height:1.7}
-.confirmationBottom a{font-weight:800}
-@media(max-width:600px){
- body[data-page="payment-confirmation"] .wrap{padding:12px}
- .confirmationHero{border-radius:20px;margin:8px auto 22px;padding:34px 18px}
- .confirmationFormCard{padding:21px 17px;border-radius:20px}
- .radioGroup label{padding:11px 12px}
- .confirmationTrust{gap:8px 13px}
-}
+.formGroup>label{font-weight:800;font-size:14px;color:#15345d}
+.formGroup input[type="text"],.formGroup input[type="email"]{width:100%;padding:13px 14px;border-radius:10px;border:1px solid #cbd8e6;background:#f7f9fc;color:#12233f;font:inherit;outline:none;transition:border-color .2s,box-shadow .2s}
+.formGroup input:focus{border-color:#1689e8;box-shadow:0 0 0 3px rgba(22,137,232,.12)}
+.formGroup input::placeholder{color:#8594a8}
+.radioGroup{display:grid;gap:9px;margin-top:3px}
+.radioGroup label{display:flex;align-items:center;gap:11px;padding:12px 14px;border:1px solid #dce5ef;border-radius:11px;background:#f7f9fc;color:#43546d;font-size:14px;cursor:pointer}
+.radioGroup label:hover{border-color:#b8d4eb;background:#edf7ff}
+.radioGroup input{accent-color:#0b63b6;flex:0 0 auto}
+.formNote{padding:14px 16px;border:1px solid #dce5ef;border-radius:12px;background:#f5f8fc;color:#617189;font-size:13px;line-height:1.65;text-align:center}
+.submitBtn{width:100%;min-height:50px;margin-top:4px;border-radius:8px;font-size:14px;font-weight:900}
+.confirmationBottom{text-align:center;margin:0 auto;max-width:800px;color:#617189;font-size:13px;line-height:1.7}
+.confirmationBottom a{color:#0b63b6;font-weight:800}
+.thanksMain{display:flex;justify-content:center;align-items:center;padding:24px 0}
+.thanksCard{max-width:900px;width:100%;padding:clamp(26px,5vw,48px);text-align:center}
+.thanksMark{width:66px;height:66px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:#fff3cf;color:#a06a00;font-size:31px;font-weight:900}
+.thanksCard h1{margin:14px 0 12px;color:#15345d;font-family:Georgia,"Times New Roman",serif;font-size:clamp(29px,4.3vw,46px);line-height:1.12}
+.thanksCard h1 span{color:#b27600}
+.thanksCard p{max-width:680px;margin:0 auto;color:#617189;font-size:15px;line-height:1.7}
+.thanksSteps{justify-content:center;margin:20px auto 0;color:#43546d}
+.thanksSteps b{color:#b27600}
+.thanksActions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:24px}
+.thanksButton{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 21px;border-radius:8px;text-decoration:none!important;font-size:13px;font-weight:900}
+.thanksButton.primary{background:#e9a817;color:#111d31!important;box-shadow:0 7px 18px rgba(20,40,70,.12)}
+.thanksButton.secondary{background:#fff;color:#114a86!important;border:1px solid #2d72bb}
+.thanksSmall{margin-top:16px!important;font-size:12px!important}
+@media(max-width:900px){.paymentGrid{grid-template-columns:1fr 1fr}.paymentNext{grid-template-columns:1fr}.paymentCard.featured{grid-column:auto}}
+@media(max-width:600px){.wrap{padding:12px!important}.paymentHero,.confirmationHero,.thanksHero{border-radius:0;margin:0}.paymentHeroInner,.confirmationHeroInner,.thanksHeroInner{padding:45px 0 70px}.paymentHero h1,.confirmationHero h1,.thanksHero h1{font-size:42px}.paymentGrid{grid-template-columns:1fr;gap:15px;margin:22px auto 30px}.paymentCard{min-height:0;padding:22px 19px}.packageDescription{min-height:0}.paymentSectionHeading{margin-top:32px}.paymentConfirm{padding:26px 19px}.confirmationFormCard{margin:18px auto;padding:21px 17px}.radioGroup label{padding:11px 12px}.thanksMain{padding:16px 0}.thanksCard{padding:27px 19px}.thanksActions{flex-direction:column}.thanksButton{width:100%}}
+@media(prefers-reduced-motion:reduce){.paymentCard,.paymentActions a,.thanksButton{transition:none}}
 </style>
 </head>
 <body data-page="payment-confirmation">
 <div class="wrap">
 <header id="siteHeader"></header>
 <main class="confirmationMain">
-<section class="confirmationHero">
+<section class="confirmationHero"><div class="confirmationHeroInner">
   <div class="confirmationEyebrow">Brad Hobbs Web Design · Final Payment Step</div>
   <h1>Confirm Your <span>Payment.</span></h1>
   <p>Submit the details below so your payment can be matched with your application, recorded accurately, and your website project can move forward.</p>
@@ -74,7 +110,7 @@ body[data-page="payment-confirmation"] .wrap{max-width:1180px}
     <span><b>✓</b> Project scheduling</span>
     <span><b>✓</b> Clear next steps</span>
   </div>
-</section>
+</div></section>
 <div class="sectionDivider"></div>
 <section class="confirmationFormCard" aria-labelledby="formTitle">
   <div class="formHeading">
