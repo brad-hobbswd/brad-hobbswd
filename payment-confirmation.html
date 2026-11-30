@@ -137,19 +137,19 @@ body[data-page="payment"] .wrap,body[data-page="payment-confirmation"] .wrap,bod
     <div class="formGroup">
       <label>Payment Type *</label>
       <div class="radioGroup">
-        <label><input type="radio" name="entry.177527919" value="Deposit" required> Deposit Only</label>
-        <label><input type="radio" name="entry.177527919" value="Full Payment (Package and Admin Fee)"> Full Payment</label>
+        <label><input type="radio" name="entry.177527919" value="Deposit" required> $50 Administrative Fee Only (Non-refundable)</label>
+        <label><input type="radio" name="entry.177527919" value="Full Payment (Package and Admin Fee)"> Full Payment Including Administrative Fee</label>
       </div>
     </div>
     <div class="formGroup">
       <label for="amountSent">Amount Sent *</label>
-      <input id="amountSent" type="text" name="entry.698385734" placeholder="$50, $400, $700, or $1,000" required>
+      <input id="amountSent" type="text" name="entry.698385734" placeholder="Enter amount paid (e.g., $50, $400, $700, or $1,000)" required>
     </div>
     <div class="formGroup">
       <label for="cashAppName">Cash App Name *</label>
       <input id="cashAppName" type="text" name="entry.1513308410" placeholder="$CashAppName" required>
     </div>
-    <div class="formNote">Please include your name, email address, and selected package in your Cash App payment note. All fields marked with an asterisk are required.</div>
+    <div class="formNote"><strong>Payment amounts:</strong> Starter $350 + $50 administrative fee = $400 total. Business $650 + $50 administrative fee = $700 total. Premium $950 + $50 administrative fee = $1,000 total. The $50 administrative fee is non-refundable. Please include your name, email address, and selected package in your Cash App payment note. All fields marked with an asterisk are required.</div>
     <button class="btn btnPrimary submitBtn" type="submit">Submit Payment Confirmation</button>
   </form>
   <iframe name="hidden_iframe" style="display:none"></iframe>
